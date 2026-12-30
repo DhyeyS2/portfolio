@@ -7,7 +7,7 @@
 <meta name="description" content="Rockets, motors, avionics and aircraft built by Dhyey Sojitra.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#06080b; --bg2:#0b0f15; --bg3:#0f141c; --line:#1a212b; --line2:#263040;
@@ -356,6 +356,52 @@ body:not(.slots) .mosaic>.media.empty{display:none}
 .media.v916:not(.fit) img,.media.v916:not(.fit) video{object-fit:cover}
 .step.vstep{grid-template-columns:minmax(0,520px) auto}
 @media (max-width:900px){.media.v916{--h:440px}.mosaic{gap:8px}.step.vstep{grid-template-columns:1fr}}
+
+/* ---------- channel: full-width feature tile with big pixel counters ---------- */
+.px{font-family:'Press Start 2P',var(--mono);font-weight:400;letter-spacing:0}
+.tile.feat{grid-column:1/-1;flex-direction:row;align-items:stretch;min-height:300px;
+  background:linear-gradient(90deg,rgba(11,15,21,.92),rgba(11,15,21,.7)),
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/14px 14px,
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/14px 14px,var(--bg2)}
+.grid .tile.feat{min-height:300px}
+.tile.feat::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);opacity:.5}   /* faint scanlines */
+.tile.feat .meta{flex:0 1 34%;justify-content:center;padding:30px 28px;min-width:0}
+.tile.feat h3 .px{font-size:clamp(13px,1.2vw,17px);line-height:1.6;color:var(--text);overflow-wrap:anywhere}
+.bigstats{display:flex;gap:0;align-items:stretch;flex:1 1 50%;min-width:0}
+.bs{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:26px 24px;border-left:1px solid var(--line)}
+.bs b{display:block;font-size:clamp(22px,2.7vw,40px);line-height:1;color:var(--flame);text-shadow:0 0 24px rgba(255,106,43,.35),4px 4px 0 rgba(255,106,43,.16);white-space:nowrap}
+.bs:nth-child(2) b{color:var(--flame2);text-shadow:0 0 24px rgba(255,194,74,.3),4px 4px 0 rgba(255,194,74,.14)}
+.bs span{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.tile.feat .featshot{flex:0 0 auto;width:200px;align-self:stretch;margin:18px 18px 18px 0;border:0;border-radius:10px;aspect-ratio:auto!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.07),0 20px 40px -20px rgba(0,0,0,.9)}
+.tile.feat .featshot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.feat .featshot.empty{display:none}
+.tile.feat:hover .bs b{animation:pxblink 1s steps(2) 1}
+@keyframes pxblink{50%{opacity:.55}}
+.bigstats.wide{margin:30px 0 4px;border:1px solid var(--line);border-radius:3px;background:
+  linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/14px 14px,var(--bg2)}
+.bigstats.wide .bs:first-child{border-left:0}
+.bigstats.wide .bs:nth-child(3) b{color:var(--cyan);text-shadow:0 0 24px rgba(90,209,255,.3)}
+.phead h2 .px{font-size:clamp(18px,3.2vw,36px);line-height:1.5;overflow-wrap:anywhere}
+.dsec+.ptext{margin-top:18px}
+.ptext:has(> .mosaic.none){grid-template-columns:minmax(0,760px)}   /* no photos yet: the text takes the full row */
+.learn{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.learn>div{border:1px solid var(--line);border-radius:4px;padding:20px 18px;background:var(--bg2)}
+.learn b{display:block;font-size:16px;font-weight:600;margin-bottom:8px}
+.learn b::before{content:"";display:inline-block;width:8px;height:8px;background:var(--flame);margin-right:10px;vertical-align:2px}
+.learn p{color:var(--muted);font-size:14.5px;line-height:1.6}
+@media (min-width:901px) and (max-width:1100px){.tile.feat{grid-column:1/-1}.tile.feat .featshot{width:170px}}
+@media (max-width:900px){
+  .tile.feat{flex-direction:column}
+  .tile.feat .meta{padding:22px 18px 8px}
+  .bigstats{flex-wrap:wrap}.bs{padding:18px;border-left:0;border-top:1px solid var(--line);flex:1 1 50%}
+  .bs+.bs{border-left:1px solid var(--line)}
+  .bigstats.wide .bs:nth-child(3){flex-basis:100%;border-left:0}
+  .tile.feat .featshot{width:auto;margin:0 18px 18px;height:260px}
+  .learn{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){.learn{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -475,6 +521,19 @@ body:not(.slots) .mosaic>.media.empty{display:none}
           <span class="open">OPEN →</span></div>
       </a>
 
+      <!-- Channel tile. EDIT the numbers in data-to (the counters animate up to them). Optional photo: images/cover-channel.jpg -->
+      <a class="tile feat reveal" href="#p/channel">
+        <div class="meta"><div class="row"><span class="code">MEDIA · INSTAGRAM + YOUTUBE</span><span class="status s-ok">Growing</span></div>
+          <h3><span class="px">@8bitengineering</span></h3>
+          <span class="sub">Physics and engineering explained in 30-second pixel-art videos. Plus a website with science games for the audience.</span>
+          <span class="open">OPEN PROJECT →</span></div>
+        <div class="bigstats">
+          <div class="bs"><b class="px" data-to="300000">300K+</b><span>Followers</span></div>
+          <div class="bs"><b class="px" data-to="70000000">70M+</b><span>Total views</span></div>
+        </div>
+        <figure class="media featshot" data-label="images/cover-channel.jpg"><img src="images/cover-channel.jpg" alt=""></figure>
+      </a>
+
     </div>
   </div>
 </section>
@@ -530,7 +589,7 @@ body:not(.slots) .mosaic>.media.empty{display:none}
     <div class="links reveal">
       <!-- EDIT: your real email and links -->
       <a class="btn pri" href="mailto:dmsojitra09@gmail.com">Email me</a>
-      <a class="btn" href="linkedin.com/in/dhyey-sojitra-307440281">LinkedIn</a>
+      <a class="btn" href="https://www.linkedin.com/in/dhyey-sojitra-307440281" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
 </section>
@@ -731,6 +790,55 @@ approximately 15% of observed results.</p>
   </div>
 </template>
 
+<template id="t-channel" data-code="MEDIA · 8BITENGINEERING" data-status="300K+ followers">
+  <div class="phead"><span class="code">MEDIA · INSTAGRAM + YOUTUBE</span><h2><span class="px">@8bitengineering</span></h2>
+    <p>How the world works, in pixels. Short videos that explain physics and engineering in about 30 seconds.</p></div>
+  <!-- EDIT: keep these in step with the numbers on the homepage tile -->
+  <div class="bigstats wide">
+    <div class="bs"><b class="px" data-to="300000">300K+</b><span>Followers</span></div>
+    <div class="bs"><b class="px" data-to="70000000">70M+</b><span>Total views</span></div>
+    <div class="bs"><b class="px">2</b><span>Platforms: Instagram &amp; YouTube</span></div>
+  </div>
+  <div class="kv"><div><dt>Format</dt><dd>30-second pixel-art explainers</dd></div><div><dt>Topics</dt><dd>Physics · engineering · how things work</dd></div><div><dt>My role</dt><dd>Ideas · scripts · direction · fact-checking</dd></div></div>
+
+  <div class="dsec"><span class="code">01</span><h3>Growth</h3></div>
+  <div class="ptext">
+    <div><p>I started posting short videos that explain how things work, drawn in pixel art. Each one takes a single idea, like how a car engine turns fuel into motion, and shows it step by step in about 30 seconds.</p>
+      <p>My video on the car engine went viral and reached millions of people. The account passed 10,000 followers within days of it, and by the end of 2026 it had grown past 300,000 followers and 70 million views across Instagram and YouTube.</p>
+      <p class="lesson">AI helps me visualise the animations. The ideas, scripts, direction and fact-checking are mine.</p>
+      <div class="links"><a class="btn pri" href="https://www.instagram.com/8bitengineering/" target="_blank" rel="noopener">Instagram</a>
+        <!-- EDIT: check this is your YouTube handle -->
+        <a class="btn" href="https://www.youtube.com/@8bitengineering" target="_blank" rel="noopener">YouTube</a></div></div>
+    <!-- Photos or videos: images/channel-1.jpg to channel-3.jpg (e.g. your profile screenshot, the car engine video). Use .mp4 for a video. -->
+    <div class="mosaic">
+      <figure class="media" data-label="images/channel-1.jpg"><img src="images/channel-1.jpg" alt=""></figure>
+      <figure class="media" data-label="images/channel-2.jpg"><img src="images/channel-2.jpg" alt=""></figure>
+      <figure class="media" data-label="images/channel-3.jpg"><img src="images/channel-3.jpg" alt=""></figure>
+    </div>
+  </div>
+
+  <div class="dsec"><span class="code">02</span><h3>The website and games</h3></div>
+  <div class="ptext">
+    <div><p>I built a website for the channel. Viewers can suggest what the next video should explain, play small science games and listen to the channel's soundtracks.</p>
+      <p>Building it meant learning to design for people who are not engineers: the games have to be fun first, and teach something without feeling like a lesson.</p>
+      <!-- EDIT: put your website address here, then delete the two comment marks around the button -->
+      <!-- <div class="links"><a class="btn" href="https://YOUR-SITE" target="_blank" rel="noopener">Visit the website</a></div> --></div>
+    <!-- Screenshots: images/channel-web.jpg and images/channel-game.jpg -->
+    <div class="mosaic">
+      <figure class="media" data-label="images/channel-web.jpg"><img src="images/channel-web.jpg" alt=""></figure>
+      <figure class="media" data-label="images/channel-game.jpg"><img src="images/channel-game.jpg" alt=""></figure>
+    </div>
+  </div>
+
+  <div class="dsec"><span class="code">03</span><h3>What it taught me</h3></div>
+  <div class="learn">
+    <div><b>Understand it first</b><p>Explaining something in 30 seconds only works if I really understand it. Every script forces me to find the one idea that matters and cut the rest.</p></div>
+    <div><b>Check every fact</b><p>With millions of people watching, a mistake spreads as fast as a good video. Everything is checked before it goes out.</p></div>
+    <div><b>Treat views as data</b><p>I look at where people stop watching and change the next video. It is the same test, measure and improve loop I use on hardware.</p></div>
+    <div><b>Keep going</b><p>Posting regularly alongside my studies taught me to plan ahead, batch my work and keep quality up under a deadline.</p></div>
+  </div>
+</template>
+
 <template id="t-tedx" data-code="TALK · TEDx" data-status="Delivered">
   <div class="phead"><span class="code">TALK</span><h2>TEDx Talk</h2>
     <!-- EDIT: talk title, event, date and summary -->
@@ -761,7 +869,7 @@ const $=s=>document.querySelector(s);
 // Each slot looks for its .jpg first; if there isn't one, it plays an .mp4 with the same name.
 function addBlur(fig,src){if(fig.querySelector('.bgblur'))return;const b=document.createElement('img');b.src=src;b.className='bgblur';b.alt='';fig.insertBefore(b,fig.firstChild)}
 function fitMedia(fig,el,w,h){
-  if(fig.closest('.avatar')||fig.closest('.pcard'))return;
+  if(fig.closest('.avatar')||fig.closest('.pcard')||fig.classList.contains('featshot'))return;   // these keep their CSS framing
   const isVid=el.tagName==='VIDEO',portrait=h>w*1.05;
   if(fig.classList.contains('cover')){if(!isVid)coverReady(fig,el,w,h);return}
   if(fig.closest('.mosaic')){                    // project photos: packed into rows by layoutMosaic
@@ -828,7 +936,7 @@ function coverReady(fig,img,w,h){
 // Chooses the layout that shows the most of the photo: across the top for wide/square shots,
 // down the side for tall ones. Never stretches; only trims when it has to, around the focal point.
 const img0=f=>f.querySelector('img')||{style:{}};
-function layoutTile(tile){
+function layoutTile(tile){ if(tile&&tile.classList.contains('feat'))return;
   if(!tile)return;
   const fig=tile.querySelector('.cover'),meta=tile.querySelector('.meta'),r=+fig.dataset.r||0,whole=tile.dataset.fit==='whole';
   tile.classList.toggle('whole',whole);
@@ -908,6 +1016,23 @@ function wireImages(root){wireMosaics(root);root.querySelectorAll('.media img:no
   else{img.addEventListener('load',ok,{once:true});img.addEventListener('error',()=>tryVideo(fig,img),{once:true})}
 })}
 wireImages(document);
+
+/* ---------- channel counters: count up from zero the first time they come into view ---------- */
+function fmtBig(v,to){
+  if(to>=1e6){const m=v/1e6;return (m<10&&v<to?m.toFixed(1):Math.floor(m))+'M'}
+  if(to>=1e3)return Math.floor(v/1e3)+'K';
+  return String(Math.round(v));
+}
+function countUp(el){
+  const to=+el.dataset.to;if(!to||el.dataset.done)return;el.dataset.done=1;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=fmtBig(to,to)+'+';return}
+  const t0=performance.now(),D=1800;
+  (function tick(t){const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,4);
+    el.textContent=fmtBig(to*e,to)+(k<1?'':'+');if(k<1)requestAnimationFrame(tick)})(t0);
+}
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target);cio.unobserve(e.target)}}),{threshold:.6});
+function wireCounters(root){root.querySelectorAll('[data-to]').forEach(el=>{el.textContent=fmtBig(0,+el.dataset.to);cio.observe(el)})}
+wireCounters(document);
 
 /* reveal on scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
@@ -1143,7 +1268,7 @@ function openProject(id){
   const tpl=document.getElementById('t-'+id);if(!tpl)return;
   pbody.innerHTML='<div class="pinner"></div>';pbody.firstChild.appendChild(tpl.content.cloneNode(true));pbody.scrollTop=0;
   $('#tcode').innerHTML='<b>'+tpl.dataset.code+'</b>';$('#tstat').textContent=tpl.dataset.status;
-  wireImages(pbody);
+  wireImages(pbody);wireCounters(pbody);
   curTl=pbody.querySelector('.tl');steps=[...pbody.querySelectorAll('.step')];curAct=-1;
   pbody.classList.toggle('has-tl',!!curTl);
   // expand the panel out of the clicked tile to full screen

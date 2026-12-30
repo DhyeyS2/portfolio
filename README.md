@@ -44,6 +44,15 @@ and a thrust curve slot under the text (`thrust-1.jpg`, `thrust-2.jpg`, `thrust-
   description to fill in) and a grid of nine CAD / practice / 3D print photos (`design-1.jpg` to `design-9.jpg`).
 - Project content lives near the bottom of `index.html` inside `<template id="t-...">` blocks.
 
+## Channel (@8bitengineering)
+The full-width tile at the end of the grid and its page (`#p/channel`) show the follower and view counts in big
+pixel numbers that count up when they scroll into view. To update them, search `index.html` for `data-to=`
+and change the numbers (e.g. `data-to="300000"` shows 300K+, `data-to="70000000"` shows 70M+). They appear
+twice: on the tile and on the page.
+Photo slots: `cover-channel.jpg` (a phone screenshot on the tile), `channel-1.jpg` to `channel-3.jpg`
+(growth, `.mp4` works for a reel), `channel-web.jpg` and `channel-game.jpg` (the website and games).
+The website button is commented out until you add its address (search `YOUR-SITE`).
+
 ## Tile cover photos
 Each tile on the grid uses a cover image: `cover-rockets.jpg`, `cover-motors.jpg`, `cover-rc.jpg`,
 `cover-cubesat.jpg`, `cover-vanguard.jpg`, `cover-cad.jpg`, `cover-tedx.jpg`. Any shape works: the tile reads
