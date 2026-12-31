@@ -45,13 +45,13 @@ and a thrust curve slot under the text (`thrust-1.jpg`, `thrust-2.jpg`, `thrust-
 - Project content lives near the bottom of `index.html` inside `<template id="t-...">` blocks.
 
 ## Channel (@8bitengineering)
-The full-width tile at the end of the grid and its page (`#p/channel`) show the follower and view counts in big
-pixel numbers that count up when they scroll into view. To update them, search `index.html` for `data-to=`
-and change the numbers (e.g. `data-to="300000"` shows 300K+, `data-to="70000000"` shows 70M+). They appear
-twice: on the tile and on the page.
-Photo slots: `cover-channel.jpg` (a phone screenshot on the tile), `channel-1.jpg` to `channel-3.jpg`
-(growth, `.mp4` works for a reel), `channel-web.jpg` and `channel-game.jpg` (the website and games).
-The website button is commented out until you add its address (search `YOUR-SITE`).
+The full-width tile at the end of the grid and its page (`#p/channel`) show the follower, subscriber and view
+counts in big pixel numbers that count up when they scroll into view. To update them, search `index.html` for
+`data-to=` and change the numbers (e.g. `data-to="300000"` shows 300K+, `data-to="70000000"` shows 70M+).
+They appear on both the tile and the page.
+Its photos all start with `ch-` (logo `ch-logo.png`, video covers `ch-v1` to `ch-v5`, YouTube thumbnails
+`ch-yt1` to `ch-yt3`, games `ch-game-1` to `ch-game-3`, the website `ch-web.jpg`), and the three reels are
+`ch-radial.mp4`, `ch-f1.mp4` and `ch-promo.mp4`. The tile's picture is `cover-channel.jpg`.
 
 ## Tile cover photos
 Each tile on the grid uses a cover image: `cover-rockets.jpg`, `cover-motors.jpg`, `cover-rc.jpg`,
