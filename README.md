@@ -50,8 +50,8 @@ counts in big pixel numbers that count up when they scroll into view. To update 
 `data-to=` and change the numbers (e.g. `data-to="300000"` shows 300K+, `data-to="70000000"` shows 70M+).
 They appear on both the tile and the page.
 Its photos all start with `ch-` (logo `ch-logo.png`, stills from posted videos like `ch-rotary.jpg`, games `ch-game-1` to
-`ch-game-3`, the website `ch-web.jpg`), and the two reels are `ch-radial.mp4` and `ch-turbo.mp4` (sponsored).
-Only use videos that are already posted. The tile's picture is `cover-channel.jpg`.
+`ch-game-3`, the website `ch-web.jpg`), and the playable reel is `ch-radial.mp4`.
+Only use videos that are already posted. No brand names and no analytics screenshots. The tile's picture is `cover-channel.jpg`.
 
 ## Tile cover photos
 Each tile on the grid uses a cover image: `cover-rockets.jpg`, `cover-motors.jpg`, `cover-rc.jpg`,

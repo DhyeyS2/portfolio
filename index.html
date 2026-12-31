@@ -387,7 +387,7 @@ body:not(.slots) .mosaic>.media.empty{display:none}
 .bs:nth-child(4) b{color:var(--ok);text-shadow:0 0 24px rgba(111,227,165,.3),4px 4px 0 rgba(111,227,165,.12)}
 .phead h2 .px{font-size:clamp(18px,3.2vw,36px);line-height:1.5;overflow-wrap:anywhere}
 .dsec+.ptext{margin-top:18px}
-.ptext:has(> .mosaic.none){grid-template-columns:minmax(0,760px)}   /* no photos yet: the text takes the full row */
+.ptext:has(> .mosaic.none),.ptext.solo{grid-template-columns:minmax(0,760px)}   /* no photos yet: the text takes the full row */
 .learn{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
 .learn>div{border:1px solid var(--line);border-radius:4px;padding:20px 18px;background:var(--bg2)}
 .learn b{display:block;font-size:16px;font-weight:600;margin-bottom:8px}
@@ -834,21 +834,17 @@ approximately 15% of observed results.</p>
       <figure class="media" data-label="images/ch-rotary.jpg"><img src="images/ch-rotary.jpg" alt=""></figure>
       <figure class="media" data-label="images/ch-w16.jpg"><img src="images/ch-w16.jpg" alt=""></figure>
       <figure class="media" data-label="images/ch-toroidal.jpg"><img src="images/ch-toroidal.jpg" alt=""></figure>
-      <figure class="media" data-label="images/ch-v8s.jpg"><img src="images/ch-v8s.jpg" alt=""></figure>
       <figure class="media" data-label="images/ch-rocket.jpg"><img src="images/ch-rocket.jpg" alt=""></figure>
       <figure class="media" data-label="images/ch-escape.jpg"><img src="images/ch-escape.jpg" alt=""></figure>
       <figure class="media" data-label="images/ch-wing.jpg"><img src="images/ch-wing.jpg" alt=""></figure>
+      <figure class="media" data-label="images/ch-jet.jpg"><img src="images/ch-jet.jpg" alt=""></figure>
     </div>
   </div>
 
   <div class="dsec"><span class="code">02</span><h3>Brand deals</h3></div>
-  <div class="ptext">
-    <div><p>Brands now come to the channel to reach its audience, and I run the deals myself: replying to the brand, agreeing the price and what they get, writing the terms, taking a deposit and invoicing through Stripe, and making sure every post is labelled as an ad the way UK rules require.</p>
-      <p>I have made sponsored reels for Engine Simulator 3D, and more brands are in talks. The sponsor approves how their product looks; the video itself stays in the channel's own style.</p></div>
-    <div class="mosaic">
-      <figure class="media" data-t="2" data-label="images/ch-turbo.jpg"><img src="images/ch-turbo.jpg" alt=""></figure>
-      <figure class="media" data-label="images/ch-insights-1.jpg"><img src="images/ch-insights-1.jpg" alt=""></figure>
-    </div>
+  <div class="ptext solo">
+    <div><p>Brands now come to the channel to reach its audience, and I run the deals myself: replying to the brand, agreeing the price and what they get, writing the terms, taking a deposit, sending invoices, and making sure every sponsored post is labelled as an ad the way UK rules require.</p>
+      <p>The sponsor approves how their product looks; the video itself stays in the channel's own style, with the same accuracy and the same loop.</p></div>
   </div>
 
   <div class="dsec"><span class="code">03</span><h3>Engineering games</h3></div>
@@ -865,7 +861,7 @@ approximately 15% of observed results.</p>
   <div class="dsec"><span class="code">04</span><h3>The website</h3></div>
   <div class="ptext">
     <div><p>8bitengineering.org is where the games live. Viewers vote on what my next video should be, sign up to hear when a new game or soundtrack comes out, and can buy pixels on a 100 by 100 pixel board, which unlocks the games and soundtracks.</p>
-      <p>It takes real payments through Stripe, so security mattered: no secret keys in the code, limits against spam, and a payment only counts once it is verified.</p>
+      <p>It takes real card payments, so security mattered: no secret keys in the code, limits against spam, and a payment only counts once it is verified.</p>
       <div class="links"><a class="btn" href="https://8bitengineering.org" target="_blank" rel="noopener">Visit 8bitengineering.org</a></div></div>
     <div class="mosaic">
       <figure class="media" data-label="images/ch-web.jpg"><img src="images/ch-web.jpg" alt=""></figure>
