@@ -49,9 +49,9 @@ The full-width tile at the end of the grid and its page (`#p/channel`) show the 
 counts in big pixel numbers that count up when they scroll into view. To update them, search `index.html` for
 `data-to=` and change the numbers (e.g. `data-to="300000"` shows 300K+, `data-to="70000000"` shows 70M+).
 They appear on both the tile and the page.
-Its photos all start with `ch-` (logo `ch-logo.png`, video covers `ch-v1` to `ch-v5`, YouTube thumbnails
-`ch-yt1` to `ch-yt3`, games `ch-game-1` to `ch-game-3`, the website `ch-web.jpg`), and the three reels are
-`ch-radial.mp4`, `ch-f1.mp4` and `ch-promo.mp4`. The tile's picture is `cover-channel.jpg`.
+Its photos all start with `ch-` (logo `ch-logo.png`, stills from posted videos like `ch-rotary.jpg`, games `ch-game-1` to
+`ch-game-3`, the website `ch-web.jpg`), and the two reels are `ch-radial.mp4` and `ch-turbo.mp4` (sponsored).
+Only use videos that are already posted. The tile's picture is `cover-channel.jpg`.
 
 ## Tile cover photos
 Each tile on the grid uses a cover image: `cover-rockets.jpg`, `cover-motors.jpg`, `cover-rc.jpg`,
